@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Haven Café</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Poppins', 'sans-serif'],
+},
+colors: {
+'coffee-brown': '#6F4E37',
+'coffee-light': '#F5E6D3',
+},
+}
+}
+}
+</script>
+
+<style>
+body{
+background:
+linear-gradient(rgba(255,255,255,0.9), rgba(245,230,211,0.9)),
+url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+background-size: cover;
+background-attachment: fixed;
+}
+
+/* DARK MODE */
+.dark{
+background:#1a1a1a !important;
+color:white;
+}
+
+/* ANIMATION */
+.fade-in{
+opacity:0;
+transform:translateY(30px);
+transition: all 0.8s ease;
+}
+.fade-in.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card{
+transition:0.3s;
+}
+.card:hover{
+transform:scale(1.05);
+}
+</style>
+
+</head>
+
+<body id="body" class="font-sans text-gray-800">
+
+<!-- WARNING -->
+<div class="bg-yellow-300 text-black text-center py-2 font-semibold">
+⚠️ FOR EDUCATIONAL PURPOSES ONLY
+</div>
+
+<!-- NAVBAR -->
+<nav class="bg-white/80 backdrop-blur shadow fixed w-full z-50">
+<div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+
+<div class="flex items-center space-x-2">
+<div class="w-10 h-10 bg-coffee-brown text-white flex items-center justify-center rounded-full">☕</div>
+<h1 class="font-bold text-coffee-brown">Brew Haven</h1>
+</div>
+
+<button onclick="toggleDark()" class="bg-gray-800 text-white px-3 py-1 rounded">
+🌙
+</button>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="h-screen flex items-center justify-center text-center fade-in">
+<div>
+<h1 class="text-5xl font-bold text-coffee-brown">Welcome to Brew Haven ☕</h1>
+<p class="mt-4">Where every cup feels like home</p>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="py-20 text-center fade-in">
+<h2 class="text-3xl font-bold">Our Coffee</h2>
+
+<div class="grid md:grid-cols-4 gap-8 mt-10 px-6">
+
+<div class="card bg-white shadow rounded-xl overflow-hidden">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRr6_VNc1ZpwynKtXLHQObj4SI-o_9QvNb_Q&s">
+<div class="p-4">
+<h3 class="font-bold">Espresso</h3>
+<p>₱100</p>
+</div>
+</div>
+
+<div class="card bg-white shadow rounded-xl overflow-hidden">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAVt__A8bvTk9UbAp6N28awtRlQjJxssNuLA&s">
+<div class="p-4">
+<h3 class="font-bold">Cappuccino</h3>
+<p>₱120</p>
+</div>
+</div>
+
+<div class="card bg-white shadow rounded-xl overflow-hidden">
+<img src="https://www.allrecipes.com/thmb/Hqro0FNdnDEwDjrEoxhMfKdWfOY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/21667-easy-iced-coffee-ddmfs-4x3-0093-7becf3932bd64ed7b594d46c02d0889f.jpg">
+<div class="p-4">
+<h3 class="font-bold">Iced Coffee</h3>
+<p>₱110</p>
+</div>
+</div>
+
+<div class="card bg-white shadow rounded-xl overflow-hidden">
+<img src="https://athome.starbucks.com/sites/default/files/2024-05/CaramelMacchiato_RecipeHeader_848x539_%402x.jpg">
+<div class="p-4">
+<h3 class="font-bold">Caramel Macchiato</h3>
+<p>₱130</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ORDER -->
+<section class="py-20 text-center fade-in">
+<h2 class="text-3xl font-bold">Order Now</h2>
+
+<div class="max-w-md mx-auto mt-8 bg-white p-6 rounded-xl shadow">
+
+<form id="orderForm">
+
+<input type="text" id="name" placeholder="Your Name" required
+class="w-full p-2 mb-3 border rounded">
+
+<select id="product" class="w-full p-2 mb-3 border rounded">
+<option value="100">Espresso - ₱100</option>
+<option value="120">Cappuccino - ₱120</option>
+<option value="110">Iced Coffee - ₱110</option>
+<option value="130">Caramel Macchiato - ₱130</option>
+</select>
+
+<input type="number" id="qty" value="1" min="1"
+class="w-full p-2 mb-3 border rounded">
+
+<p class="font-bold mb-3">Total: ₱<span id="total">100</span></p>
+
+<button class="bg-coffee-brown text-white px-4 py-2 rounded w-full">
+Place Order
+</button>
+
+</form>
+
+</div>
+</section>
+
+<!-- RECEIPT MODAL -->
+<div id="receipt" class="fixed inset-0 bg-black/50 hidden items-center justify-center">
+<div class="bg-white p-6 rounded-xl w-80 text-center">
+<h2 class="text-xl font-bold mb-3">Receipt</h2>
+<p id="rName"></p>
+<p id="rProduct"></p>
+<p id="rQty"></p>
+<p id="rTotal" class="font-bold"></p>
+
+<button onclick="closeReceipt()" class="mt-4 bg-coffee-brown text-white px-4 py-2 rounded">
+Close
+</button>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-coffee-brown text-white text-center py-6">
+<p>© 2024 Brew Haven Café | FOR EDUCATIONAL PURPOSES ONLY</p>
+</footer>
+
+<script>
+const product = document.getElementById("product");
+const qty = document.getElementById("qty");
+const total = document.getElementById("total");
+
+function updateTotal(){
+let price = parseInt(product.value);
+let quantity = parseInt(qty.value);
+total.textContent = price * quantity;
+}
+
+product.addEventListener("change", updateTotal);
+qty.addEventListener("input", updateTotal);
+
+/* ORDER + RECEIPT */
+document.getElementById("orderForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let prodText = product.options[product.selectedIndex].text;
+let quantity = qty.value;
+let totalPrice = total.textContent;
+
+document.getElementById("rName").innerText = "Name: " + name;
+document.getElementById("rProduct").innerText = "Product: " + prodText;
+document.getElementById("rQty").innerText = "Quantity: " + quantity;
+document.getElementById("rTotal").innerText = "Total: ₱" + totalPrice;
+
+document.getElementById("receipt").classList.remove("hidden");
+document.getElementById("receipt").classList.add("flex");
+});
+
+function closeReceipt(){
+document.getElementById("receipt").classList.add("hidden");
+}
+
+/* DARK MODE */
+function toggleDark(){
+document.getElementById("body").classList.toggle("dark");
+}
+
+/* ANIMATION */
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".fade-in").forEach(el=>{
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
